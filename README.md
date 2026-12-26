@@ -68,6 +68,47 @@ Se `memory/` non esiste, la skill lo crea dopo aver chiesto l'obiettivo.
 
 ## Installazione
 
+### Con `npx skills` (consigliato)
+
+```bash
+# Progetto corrente (linka la skill nella directory dell'agente rilevato)
+npx skills add One4Shell/shell-memory-skill --skill shell-memory
+
+# Solo per un agente specifico
+npx skills add One4Shell/shell-memory-skill --skill shell-memory -a <agente>
+
+# A livello utente (scope globale invece che di progetto)
+npx skills add One4Shell/shell-memory-skill --skill shell-memory -g
+
+# Copia i file invece di creare un symlink
+npx skills add One4Shell/shell-memory-skill --skill shell-memory --copy
+```
+
+Opzioni utili di `skills add`:
+
+| Opzione | Effetto |
+|---|---|
+| `-s, --skill <nome>` | Seleziona la skill nel repository (qui `shell-memory`) |
+| `-a, --agent <agenti>` | Installa negli agenti indicati (usa `'*'` per tutti) |
+| `-g, --global` | Installa a livello utente invece che nel progetto |
+| `-p, --project` | Forza l'installazione nel progetto |
+| `--copy` | Copia i file invece di linkarli |
+| `-l, --list` | Elenca le skill disponibili nel repository senza installare |
+| `-y, --yes` | Salta le conferme interattive |
+| `--no-gitignore` | Non aggiungere i percorsi installati al `.gitignore` |
+
+Per rimuovere la skill:
+
+```bash
+npx skills remove shell-memory            # scope progetto
+npx skills remove shell-memory -g         # scope utente
+```
+
+L'installazione genera `skills-lock.json` (e può aggiungere i percorsi a
+`.gitignore`): utile versionarlo per ripristinare la skill con
+`npx skills install`. Se preferisci evitare il lockfile, aggiungi
+`--no-lockfile`.
+
 ### Con `install.sh` (nessun npm)
 
 ```bash
@@ -101,12 +142,6 @@ Opzioni disponibili:
 | `--global` | Installa in `~/.pi/agent/skills/shell-memory` |
 | `--force` | Sovrascrive i file già presenti (default: li salta) |
 | `-h`, `--help` | Mostra l'aiuto |
-
-### Da git con `npx skills`
-
-```bash
-npx skills add One4Shell/shell-memory-skill --skill shell-memory
-```
 
 ### Manuale
 
